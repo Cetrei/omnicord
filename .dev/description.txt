@@ -1,0 +1,307 @@
+Architecture and Stack for a Scalable Discord Bot with Multiplatform Dashboard
+
+🧠 General Project Context
+
+The goal is to develop a modern, modular, and scalable Discord bot accompanied by a multiplatform dashboard (desktop, mobile, and web). The primary objective is to allow users to configure, manage, and monitor their bot through a visual and centralized interface.
+
+The project must be designed as open source, portable, and easy to run on any machine, allowing:
+
+Running everything locally (bot + backend + database).
+
+Separating the backend and the bot if desired.
+
+Compiling the dashboard for desktop, mobile, or web.
+
+Migrating the database without affecting the bot's core logic.
+
+Adding new features without breaking existing ones.
+
+The system must follow professional best practices while avoiding unnecessary over-engineering.
+
+🎯 Discord Bot Features
+
+The bot must be highly modular, allowing for easy integration of new features. Base capabilities include:
+
+📩 Sending messages and embeds.
+
+🎯 Support for:
+
+Slash commands
+
+Prefix commands
+
+Message events
+
+🛡️ Automated moderation (filters, reactions, actions).
+
+🎵 Voice channel (VC) integration and music playback.
+
+🧩 Command-based permission system (admin, roles, public).
+
+⚙️ Dynamic configuration via the dashboard.
+
+🟢 Minecraft server management:
+
+Start / Stop server
+
+Server status
+
+🔌 Architecture ready for future plugins or modules.
+
+Each functionality type must be able to exist in isolation without being tightly coupled to the bot's core.
+
+🧩 Proposed Base Microservices
+
+The system will be divided into microservices, each with a clear responsibility:
+
+gateway_api
+
+Primary HTTP API.
+
+Authentication.
+
+Frontend communication.
+
+Single entry point to the system.
+
+auth_service
+
+User authentication.
+
+Roles (user / operator / admin).
+
+bot_service
+
+Connection to Discord API.
+
+Dynamic loading of modules (commands, events).
+
+Backend communication.
+
+config_service
+
+Bot configuration management.
+
+Defines which options are public and editable from the dashboard.
+
+minecraft_service
+
+Server power control (on/off).
+
+Process status and control.
+
+monitoring_service
+
+Microservice status.
+
+Crash reports.
+
+Latency.
+
+Logs.
+
+Internal metrics.
+
+database
+
+PostgreSQL as an independent service.
+
+Not encapsulated as logic-heavy microservice.
+
+🧱 Technology Stack
+
+Backend
+
+Node.js
+
+TypeScript
+
+Express / Fastify
+
+Axios (internal and frontend communication)
+
+PostgreSQL
+
+Docker
+
+Kubernetes (orchestration)
+
+pnpm + workspaces
+
+Jest (testing)
+
+GitHub Actions (CI)
+
+Cloudflare (rate limiting, protection, tunnels)
+
+❗ Note: Tasks are not delegated to Rust or Go in this version to avoid over-engineering. Node.js is sufficient and professionally appropriate.
+
+Frontend (Dashboard)
+
+The frontend is an administration dashboard, not the bot itself.
+
+Functions:
+
+User login.
+
+Visual bot configuration.
+
+Status visualization.
+
+Special panel for operators:
+
+Logs, Crashes, Active services, Latency, and Restarts.
+
+Stack:
+
+Expo
+
+React Native
+
+TypeScript
+
+Axios
+
+React Native for Web
+
+Build Targets:
+
+📱 Mobile (Android / iOS)
+
+🖥️ Desktop (via Electron)
+
+🌐 Web
+
+👉 The same codebase is reused to avoid writing the UI twice.
+
+🗄️ Database
+
+PostgreSQL running in a Docker container.
+
+Accessed as an independent service.
+
+Migratable without modifying the bot or backend.
+
+Configuration via environment variables.
+
+Designed for: Bot settings, Users, Permissions, and Service status.
+
+📂 Directory Organization (Professional Monorepo)
+
+Plaintext
+
+
+
+root/
+
+│
+
+├── apps/
+
+│   ├── bot_service/
+
+│   ├── api_gateway/
+
+│   ├── auth_service/
+
+│   ├── config_service/
+
+│   ├── minecraft_service/
+
+│   ├── monitoring_service/
+
+│
+
+├── frontend/
+
+│   └── dashboard/ (Expo + React Native)
+
+│
+
+├── packages/
+
+│   ├── shared_types/
+
+│   ├── shared_utils/
+
+│
+
+├── infra/
+
+│   ├── docker/
+
+│   ├── kubernetes/
+
+│
+
+├── database/
+
+│   ├── migrations/
+
+│   └── schema/
+
+│
+
+├── tests/
+
+│   ├── unit/
+
+│   └── integration/
+
+│
+
+├── pnpm_workspace.yaml
+
+├── package.json
+
+├── tsconfig_base.json
+
+└── README.md
+
+🧪 Testing
+
+Jest for unit tests per service.
+
+Integration tests between services.
+
+Automated execution via GitHub Actions.
+
+No manual tests in production.
+
+📊 Monitoring and Logs
+
+Manual log writing in code (no black-box).
+
+Levels: debug / info / warn / error.
+
+Metrics collected by monitoring_service.
+
+Integrated visualization in the dashboard.
+
+No mandatory dependency on external SaaS tools.
+
+🔐 Security
+
+Rate limiting with Cloudflare.
+
+Separation of credentials by environment.
+
+Differentiated access (user vs. operator).
+
+DDoS protection.
+
+📦 Portability
+
+The project must support:
+
+docker compose up for local use.
+
+Kubernetes deployment.
+
+Separate backend and bot if required.
+
+Dashboard compilation for Desktop, Mobile, and Web.
+
+🧭 Final Objective
+
+A system that is: Modular, Scalable, Professional, Portable, Easy to extend, Developer-friendly, and a Real-world architectural reference.

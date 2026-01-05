@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    // Compilation options
+    "target": "ES2021",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    
+    // Module resolution
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["packages/*/src"]
+    },
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    
+    // Strict options
+    "strict": true,
+    "noUnusedParameters": true,
+    "forceConsistentCasingInFileNames": true,
+    
+    // Other
+    "skipLibCheck": true
+  },
+  "exclude": ["node_modules"]
+}
