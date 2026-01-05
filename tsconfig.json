@@ -8,7 +8,7 @@
     // Module resolution
     "baseUrl": ".",
     "paths": {
-      "@shared/*": ["packages/*/src"]
+      "@shared/*": ["packages/*"]
     },
     "resolveJsonModule": true,
     "esModuleInterop": true,
